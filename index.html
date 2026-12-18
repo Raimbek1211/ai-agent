@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="D1 AI Agent for Structured Report Generation — interactive project demonstration.">
+<title>D1 | AI Report Agent</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17253b;--line:#263852;--text:#edf4ff;--muted:#9fb0c8;--cyan:#43d6cf;--blue:#70a7ff;--good:#65d6a5;--warn:#ffc46b;--danger:#ff7c87}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0%,#183454 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#0b1220e8;backdrop-filter:blur(14px);z-index:10}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#071522;font-weight:900}
+nav{display:flex;gap:26px;color:var(--muted);font-size:13px}nav a:hover{color:var(--cyan)}
+.hero{padding:82px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,5vw,64px);line-height:1.05;letter-spacing:-2px;margin:18px 0}h1 span{color:var(--cyan)}
+.lead{font-size:18px;color:#b8c7dc;max-width:620px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:.2s}
+.btn.primary{background:linear-gradient(135deg,var(--cyan),#7cb6ff);color:#071522}.btn.secondary{background:#ffffff0b;color:var(--text);border:1px solid var(--line)}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.hero-card{background:linear-gradient(145deg,#182b45,#101b2c);border:1px solid #34506e;border-radius:24px;padding:24px;box-shadow:0 25px 70px #0005}
+.card-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.status{color:var(--good);font-weight:700}.mini-title{font-size:20px;font-weight:800;margin:22px 0 6px}
+.flow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.flow div{background:#ffffff08;border:1px solid #ffffff12;border-radius:13px;padding:14px;font-size:13px}.flow b{display:block;color:var(--cyan);font-size:12px;margin-bottom:4px}
+section{padding:58px 0}.section-head{max-width:720px;margin-bottom:28px}.section-head h2{font-size:32px;line-height:1.15;margin:8px 0}.section-head p{color:var(--muted);margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature,.panel{background:linear-gradient(150deg,#142239,#101a2b);border:1px solid var(--line);border-radius:18px;padding:22px}.icon{width:42px;height:42px;border-radius:12px;background:#43d6cf18;color:var(--cyan);display:grid;place-items:center;font-size:20px;margin-bottom:14px}.feature h3{margin:0 0 7px;font-size:17px}.feature p{margin:0;color:var(--muted);font-size:14px}
+.demo{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px;align-items:start}.upload{border:1px dashed #4d6a8b;background:#ffffff05;border-radius:16px;padding:22px;text-align:center}.upload input{display:none}.upload label{display:block;cursor:pointer}.upload .big{font-size:34px}.upload p{color:var(--muted);font-size:13px}.small{font-size:12px;color:var(--muted)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.controls .btn{font-size:13px;padding:10px 13px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.metric{background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:15px}.metric .value{font-size:23px;font-weight:800;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metric .label{font-size:11px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.8px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;font-size:13px;min-width:380px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #ffffff10}th{color:var(--muted);font-weight:700;background:#ffffff06}tr:last-child td{border-bottom:0}
+.chart-box{margin-top:16px;background:#ffffff05;border:1px solid var(--line);border-radius:14px;padding:16px}.chart-box h3{margin:0 0 10px;font-size:15px}canvas{width:100%;height:220px;display:block}
+.log{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:#a9c5df;background:#07101c;border:1px solid var(--line);border-radius:13px;padding:14px;min-height:110px;max-height:190px;overflow:auto;white-space:pre-wrap}
+.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{border:1px solid var(--line);border-radius:14px;padding:16px;background:#ffffff05}.step span{color:var(--cyan);font-size:12px;font-weight:900}.step h3{font-size:15px;margin:7px 0 4px}.step p{font-size:13px;color:var(--muted);margin:0}
+.stack{display:flex;flex-wrap:wrap;gap:9px}.pill{border:1px solid #38516f;background:#ffffff08;color:#c8d8eb;border-radius:999px;padding:8px 13px;font-size:13px}
+footer{border-top:1px solid #ffffff12;padding:28px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.notice{color:var(--warn);font-size:12px;margin-top:12px}
+@media(max-width:850px){.hero,.demo{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.workflow{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}nav{gap:12px}}
+@media(max-width:560px){nav{display:none}.hero{padding:54px 0 40px}.grid3,.workflow{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}section{padding:42px 0}h1{letter-spacing:-1px}.section-head h2{font-size:27px}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:92%">
+  <a class="brand" href="#home"><span class="logo">D1</span><span>AI Report Agent</span></a>
+  <nav><a href="#overview">Overview</a><a href="#workflow">Workflow</a><a href="#demo">Live Demo</a><a href="#technology">Technology</a></nav>
+</div></header>
+
+<main id="home">
+<div class="wrap hero">
+  <div>
+    <div class="eyebrow">Case D1 · Intelligent automation</div>
+    <h1>From raw data<br>to <span>clear reports.</span></h1>
+    <p class="lead">An AI-agent-style system that validates structured data, selects processing tools, analyzes records, creates visualizations and produces a verifiable report with an execution log.</p>
+    <div class="actions"><a class="btn primary" href="#demo">▶ Try the live demo</a><a class="btn secondary" href="#workflow">Explore workflow ↓</a></div>
+    <p class="small" style="margin-top:18px">Academic project prototype · Structured report generation</p>
+  </div>
+  <div class="hero-card">
+    <div class="card-top"><span>AGENT STATUS</span><span class="status">● READY</span></div>
+    <div class="mini-title">Reporting pipeline</div>
+    <div class="small">A controlled sequence of tools and validation steps</div>
+    <div class="flow">
+      <div><b>01 / INPUT</b>CSV dataset</div><div><b>02 / PLAN</b>Tool selection</div>
+      <div><b>03 / CHECK</b>Data validation</div><div><b>04 / ANALYZE</b>Metrics & groups</div>
+      <div><b>05 / VISUALIZE</b>Charts</div><div><b>06 / OUTPUT</b>DOCX + audit log</div>
+    </div>
+  </div>
+</div>
+
+<section id="overview"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">01 · Overview</div><h2>Why automate report generation?</h2><p>Manual reporting repeats the same operations and can introduce inconsistent calculations, formatting mistakes and poor traceability.</p></div>
+  <div class="grid3">
+    <article class="feature"><div class="icon">⏱</div><h3>Less repetitive work</h3><p>Automates routine loading, cleaning, calculations and document formatting.</p></article>
+    <article class="feature"><div class="icon">✓</div><h3>Consistent validation</h3><p>Checks required fields and data types before calculating results.</p></article>
+    <article class="feature"><div class="icon">⌁</div><h3>Verifiable process</h3><p>Creates a structured output and records the main execution events.</p></article>
+  </div>
+</div></section>
+
+<section id="workflow"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">02 · Workflow</div><h2>How the agent works</h2><p>Each stage has a defined responsibility, making the pipeline easier to test, maintain and audit.</p></div>
+  <div class="workflow">
+    <div class="step"><span>STEP 01</span><h3>Receive data</h3><p>Accept a structured CSV file from the user.</p></div>
+    <div class="step"><span>STEP 02</span><h3>Select tools</h3><p>Choose libraries for processing, charts and documents.</p></div>
+    <div class="step"><span>STEP 03</span><h3>Validate input</h3><p>Check columns, dates, categories and numeric values.</p></div>
+    <div class="step"><span>STEP 04</span><h3>Analyze records</h3><p>Calculate totals, averages and category summaries.</p></div>
+    <div class="step"><span>STEP 05</span><h3>Create chart</h3><p>Visualize category totals for quick comparison.</p></div>
+    <div class="step"><span>STEP 06</span><h3>Build report</h3><p>Organize findings into a structured document.</p></div>
+    <div class="step"><span>STEP 07</span><h3>Log execution</h3><p>Record validation results, outputs and errors.</p></div>
+    <div class="step"><span>STEP 08</span><h3>Human review</h3><p>Check source data and conclusions before use.</p></div>
+  </div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">03 · Interactive demonstration</div><h2>Try the report agent</h2><p>Load the sample dataset or upload your own CSV. The demo runs locally in your browser; your file is not sent to a server.</p></div>
+  <div class="demo">
+    <div class="panel">
+      <h3 style="margin-top:0">Input dataset</h3>
+      <div class="upload"><label for="csvFile"><div class="big">⇧</div><b>Choose a CSV file</b><p>Required columns: <code>date</code>, <code>category</code>, <code>amount</code></p><span class="btn secondary" style="margin-top:8px">Browse files</span></label><input id="csvFile" type="file" accept=".csv,text/csv"></div>
+      <div class="controls"><button class="btn primary" id="sampleBtn">Load sample data</button><button class="btn secondary" id="resetBtn">Reset</button></div>
+      <p class="notice">Validation policy: incomplete rows are skipped; negative amounts stop analysis. CSV values must use commas as separators.</p>
+      <h3 style="margin:24px 0 8px">Execution log</h3>
+      <div class="log" id="log">[SYSTEM] Agent initialized. Waiting for input...</div>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0">Analysis results</h3><span class="status" id="state">● WAITING</span></div>
+      <div class="metrics">
+        <div class="metric"><div class="value" id="count">—</div><div class="label">Valid records</div></div>
+        <div class="metric"><div class="value" id="total">—</div><div class="label">Total amount</div></div>
+        <div class="metric"><div class="value" id="average">—</div><div class="label">Average</div></div>
+        <div class="metric"><div class="value" id="top">—</div><div class="label">Top category</div></div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Category</th><th>Total amount</th><th>Share</th></tr></thead><tbody id="summary"><tr><td colspan="3" style="color:#9fb0c8">No data loaded yet.</td></tr></tbody></table></div>
+      <div class="chart-box"><h3>Category comparison</h3><canvas id="chart" width="760" height="260"></canvas></div>
+      <div class="controls"><button class="btn primary" id="downloadBtn" disabled>↓ Download summary CSV</button><button class="btn secondary" id="logBtn">Download audit log</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="technology"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">04 · Implementation</div><h2>Technology stack</h2><p>The academic prototype uses common Python libraries. This website demonstrates the same logic in a browser-based interface.</p></div>
+  <div class="grid3">
+    <article class="feature"><div class="icon">Py</div><h3>Python</h3><p>Coordinates the processing pipeline and handles application logic.</p></article>
+    <article class="feature"><div class="icon">▦</div><h3>Pandas</h3><p>Loads, validates, filters and summarizes structured datasets.</p></article>
+    <article class="feature"><div class="icon">▥</div><h3>Matplotlib</h3><p>Creates visual comparisons of grouped data.</p></article>
+    <article class="feature"><div class="icon">W</div><h3>python-docx</h3><p>Generates formatted Microsoft Word reports.</p></article>
+    <article class="feature"><div class="icon">≋</div><h3>Logging</h3><p>Stores timestamps, processing events and errors for review.</p></article>
+    <article class="feature"><div class="icon">◎</div><h3>Human oversight</h3><p>Ensures source data and conclusions are checked before decisions.</p></article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="panel" style="display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center">
+    <div><div class="eyebrow">05 · Responsible use</div><h2 style="font-size:28px;margin:8px 0">Automation does not replace verification.</h2><p style="color:var(--muted);margin-bottom:0">The prototype validates technical data quality, but it cannot prove that the original information is true. A human reviewer must confirm the source, units, assumptions and interpretation before using a report for important decisions.</p></div>
+    <div class="stack"><span class="pill">Input validation</span><span class="pill">Audit trail</span><span class="pill">Transparent metrics</span><span class="pill">Human approval</span></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 · Case D1 — AI Agent for Structured Report Generation</span><span>Academic demonstration website · Runs locally in your browser</span></div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let currentRows = [], audit = [];
+const fmt = n => Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+function log(msg){const stamp=new Date().toLocaleTimeString();audit.push(`[${stamp}] ${msg}`);$('log').textContent=audit.join('\n');$('log').scrollTop=$('log').scrollHeight;}
+function parseCSV(text){
+  const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+  if(lines.length<2) throw new Error('CSV must contain a header and at least one data row.');
+  const split=line=>{const out=[];let cur='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&q){cur+='"';i++;}else if(c==='"')q=!q;else if(c===','&&!q){out.push(cur);cur='';}else cur+=c;}out.push(cur);return out;};
+  const headers=split(lines[0]).map(x=>x.trim().toLowerCase());
+  for(const col of ['date','category','amount']) if(!headers.includes(col)) throw new Error(`Missing required column: ${col}`);
+  return lines.slice(1).filter(x=>x.trim()).map(line=>{const vals=split(line);const obj={};headers.forEach((h,i)=>obj[h]=(vals[i]??'').trim());return obj;});
+}
+function processRows(rows){
+  log('Input received. Checking required fields: date, category, amount.');
+  let valid=[],removed=0;
+  for(const r of rows){
+    const date=new Date(r.date), category=String(r.category||'').trim(), amount=Number(String(r.amount||'').replace(/,/g,''));
+    if(!r.date||isNaN(date.getTime())||!category||r.amount===''||!Number.isFinite(amount)){removed++;continue;}
+    if(amount<0) throw new Error('Negative amount detected. Analysis stopped for data review.');
+    valid.push({date:r.date,category,amount});
+  }
+  if(!valid.length) throw new Error('No valid records remain after validation.');
+  log(`Validation passed: ${valid.length} valid record(s); ${removed} incomplete/invalid row(s) skipped.`);
+  const groups={};valid.forEach(r=>groups[r.category]=(groups[r.category]||0)+r.amount);
+  const summary=Object.entries(groups).map(([category,total])=>({category,total})).sort((a,b)=>b.total-a.total);
+  const total=valid.reduce((s,r)=>s+r.amount,0), average=total/valid.length;
+  log('Analysis complete. Calculated total, average and category totals.');
+  log('Visualization prepared. Report summary is ready for review.');
+  return {valid,summary,total,average,top:summary[0].category,removed};
+}
+function drawChart(summary){
+  const c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+  if(!summary.length){ctx.fillStyle='#9fb0c8';ctx.font='16px Arial';ctx.fillText('Load a dataset to display the chart',20,35);return;}
+  const max=Math.max(...summary.map(x=>x.total))||1,left=140,right=25,top=15,rowH=Math.min(58,(h-30)/summary.length);
+  summary.forEach((item,i)=>{const y=top+i*rowH+7,bw=(w-left-right)*item.total/max;
+    ctx.fillStyle='#9fb0c8';ctx.font='14px Arial';ctx.textAlign='right';ctx.fillText(item.category,left-12,y+17);
+    const grad=ctx.createLinearGradient(left,0,left+bw,0);grad.addColorStop(0,'#43d6cf');grad.addColorStop(1,'#70a7ff');
+    ctx.fillStyle=grad;ctx.beginPath();ctx.roundRect(left,y,bw,24,7);ctx.fill();
+    ctx.fillStyle='#edf4ff';ctx.textAlign='left';ctx.font='12px Arial';ctx.fillText(fmt(item.total),Math.min(left+bw+8,w-75),y+17);
+  });
+}
+function showResult(result){
+  currentRows=result.valid;$('count').textContent=result.valid.length;$('total').textContent=fmt(result.total);$('average').textContent=fmt(result.average);$('top').textContent=result.top;
+  $('summary').innerHTML=result.summary.map(x=>`<tr><td>${escapeHTML(x.category)}</td><td>${fmt(x.total)}</td><td>${(x.total/result.total*100).toFixed(1)}%</td></tr>`).join('');
+  drawChart(result.summary);$('state').textContent='● COMPLETE';$('state').style.color='var(--good)';$('downloadBtn').disabled=false;
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function runText(text){try{const parsed=parseCSV(text);log(`CSV parsed: ${parsed.length} data row(s) received.`);const result=processRows(parsed);showResult(result);}catch(e){$('state').textContent='● ERROR';$('state').style.color='var(--danger)';log('ERROR: '+e.message);alert(e.message);}}
+const sample=`date,category,amount
+2026-01-05,Electronics,120000
+2026-01-08,Books,18000
+2026-01-12,Electronics,85000
+2026-01-15,Home,42000
+2026-01-20,Books,25000
+2026-02-02,Home,56000
+2026-02-07,Electronics,97000
+2026-02-10,Books,22000
+2026-02-18,Home,39000`;
+$('sampleBtn').addEventListener('click',()=>{log('Sample dataset selected.');runText(sample);});
+$('csvFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;log(`File selected: ${file.name}`);const reader=new FileReader();reader.onload=()=>runText(reader.result);reader.onerror=()=>log('ERROR: Could not read the selected file.');reader.readAsText(file);});
+$('resetBtn').addEventListener('click',()=>{currentRows=[];audit=[];$('log').textContent='[SYSTEM] Reset complete. Waiting for input...';['count','total','average','top'].forEach(id=>$(id).textContent='—');$('summary').innerHTML='<tr><td colspan="3" style="color:#9fb0c8">No data loaded yet.</td></tr>';$('state').textContent='● WAITING';$('state').style.color='var(--muted)';$('downloadBtn').disabled=true;$('csvFile').value='';drawChart([]);});
+$('downloadBtn').addEventListener('click',()=>{if(!currentRows.length)return;const head='date,category,amount';const body=currentRows.map(r=>[r.date,`"${r.category.replace(/"/g,'""')}"`,r.amount].join(',')).join('\n');downloadFile('validated_data.csv',head+'\n'+body,'text/csv');log('Validated dataset downloaded as CSV.');});
+$('logBtn').addEventListener('click',()=>downloadFile('D1_execution_log.txt',audit.join('\n')||'No events recorded.','text/plain'));
+function downloadFile(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+drawChart([]);
+</script>
+</body>
+</html>
